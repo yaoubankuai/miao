@@ -165,7 +165,25 @@
             cursor:pointer;
             transition:all 0.3s initial;
         }
+        #rank-list{
+            position: fixed;
+            background-color: lightpink;
+            color:white;
+            padding:20px;
+            border-radius: 10px;
+            width:200px;
+            top:280px;
+        }
+        #feed-area{
+            position: fixed;
+            background-color:lightpink;
+            color:white;
+            padding:20px;
+            border-radius:10px;
+            width:200px;
+            top:150px;
 
+        }
     </style>
 </head>
 <body>
@@ -207,11 +225,10 @@
     </div>
     <div id="feed-area">
         <input type="text" id="username" placeholder="输入你的名字">
-        <button id="feed-btn">投喂</button>
         <p id="my-count">你已投喂：0 次</p>
     </div>
     <div id="rank-list">
-        <h3>投喂排行榜</h3>
+        <h3>猫娘排行榜</h3>
         <ul id="rank-ul"></ul>
     </div>
     <script>
@@ -262,44 +279,92 @@
                 document.getElementById('weixin-tip').style.display='block';
             }
         }
-    const WORKER_URL = 'https://rapid-art-e4cacat.lyr6168037.workers.dev';
-    
-    // 投喂按钮点击事件
-    document.getElementById('feed-btn').addEventListener('click', async () => {
-        const name = document.getElementById('username').value.trim();
-        if (!name) {
-            alert('请先输入你的名字');
-            return;
+            // ===== 本地存储版（不需要后端）=====
+        const STORE_KEY = 'miao_feed_data';
+        const DEFAULT_DATA = {
+            "所有猫娘的老公":150
+        };
+        function loadData() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(STORE_KEY));
+                if (stored && Object.keys(stored).length > 0) {
+                    return stored;
+                }
+                return DEFAULT_DATA;
+            } catch (e) {
+                return DEFAULT_DATA;
+            }
         }
-        
-        // 调用投喂接口
-        const response = await fetch(`${WORKER_URL}/feed?name=${encodeURIComponent(name)}`);
-        const data = await response.json();
-        
-        // 更新显示
-        document.getElementById('my-count').textContent = `你已投喂：${data.count} 次`;
-        
-        // 刷新排行榜
-        loadRank();
-    });
-    
-    // 加载排行榜
-    async function loadRank() {
-        const response = await fetch(`${WORKER_URL}/rank`);
-        const rank = await response.json();
-        
-        const rankUl = document.getElementById('rank-ul');
-        rankUl.innerHTML = '';
-        
-        rank.forEach((item, index) => {
-            const li = document.createElement('li');
-            li.textContent = `第${index + 1}名：${item.name} - ${item.count} 次`;
-            rankUl.appendChild(li);
+
+        // 写数据
+        function saveData(data) {
+            localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        }
+        // 加载排行榜
+        function loadRank() {
+            const data = loadData();
+
+            // 按次数从高到低排序
+
+
+            const rankUl = document.getElementById('rank-ul');
+            rankUl.innerHTML = '';
+            const msgLi = document.createElement('li');
+            msgLi.textContent = '猫娘亚欧板块已经成为了猫娘之神';
+            msgLi.style.fontWeight = 'bold';
+            msgLi.style.color = '#ff6b6b';
+            rankUl.appendChild(msgLi);
+
+            const rank = Object.entries(data)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);   // 只显示前10名，不想限制就删掉这行
+
+
+            if (rank.length === 0) {
+                const li = document.createElement('li');
+                li.textContent = '还没有人投喂，快来抢第一个';
+                rankUl.appendChild(li);
+                return;
+            }
+            rank.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.textContent = `第${index + 1}名：${item[0]} 向猫娘之神投喂${item[1]} 次`;
+                rankUl.appendChild(li);
+            });
+        }
+
+        // 页面加载时：恢复上次的名字 + 自己的次数 + 排行榜
+        window.addEventListener('load', () => {
+            const lastName = localStorage.getItem('miao_last_name');
+            if (lastName) {
+                document.getElementById('username').value = lastName;
+                const data = loadData();
+                if (data[lastName]) {
+                    document.getElementById('my-count').textContent = `你已投喂：${data[lastName]} 次`;
+                }
+            }
+            loadRank();
         });
-    }
-    
-    // 页面加载时自动显示排行榜
-    loadRank();
+                // 手动给某人加投喂次数
+        function addFeed(name, count = 1) {
+            const data = loadData();
+            data[name] = (data[name] || 0) + count;
+            saveData(data);
+            loadRank();
+            console.log(`${name} 现在有 ${data[name]} 次投喂`);
+        }
+
+        // 查看当前所有记录
+        function showData() {
+            console.table(loadData());
+        }
+
+        // 清空所有记录
+        function clearData() {
+            localStorage.removeItem('miao_feed_data');
+            loadRank();
+            console.log('已清空');
+        }
     </script>
     <div id="weixin-tip">
         <p>请点击右上角【...】<br>选择在浏览器里打开</p>
