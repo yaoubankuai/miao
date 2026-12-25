@@ -205,6 +205,15 @@
     <div class="developer">
         <a  id="myLink" href="https://space.bilibili.com/3546917023779734" target="_blank">这个无比正常的网页的创作者————亚欧板块飞到月球上炸了已经在114514年前变成猫娘了，喵~</a>
     </div>
+    <div id="feed-area">
+        <input type="text" id="username" placeholder="输入你的名字">
+        <button id="feed-btn">投喂</button>
+        <p id="my-count">你已投喂：0 次</p>
+    </div>
+    <div id="rank-list">
+        <h3>投喂排行榜</h3>
+        <ul id="rank-ul"></ul>
+    </div>
     <script>
         document.getElementById('showBtn').onclick=function(){
             document.getElementById('popup').style.display='block';
@@ -253,7 +262,44 @@
                 document.getElementById('weixin-tip').style.display='block';
             }
         }
+    const WORKER_URL = 'https://rapid-art-e4cacat.lyr6168037.workers.dev';
+    
+    // 投喂按钮点击事件
+    document.getElementById('feed-btn').addEventListener('click', async () => {
+        const name = document.getElementById('username').value.trim();
+        if (!name) {
+            alert('请先输入你的名字');
+            return;
+        }
         
+        // 调用投喂接口
+        const response = await fetch(`${WORKER_URL}/feed?name=${encodeURIComponent(name)}`);
+        const data = await response.json();
+        
+        // 更新显示
+        document.getElementById('my-count').textContent = `你已投喂：${data.count} 次`;
+        
+        // 刷新排行榜
+        loadRank();
+    });
+    
+    // 加载排行榜
+    async function loadRank() {
+        const response = await fetch(`${WORKER_URL}/rank`);
+        const rank = await response.json();
+        
+        const rankUl = document.getElementById('rank-ul');
+        rankUl.innerHTML = '';
+        
+        rank.forEach((item, index) => {
+            const li = document.createElement('li');
+            li.textContent = `第${index + 1}名：${item.name} - ${item.count} 次`;
+            rankUl.appendChild(li);
+        });
+    }
+    
+    // 页面加载时自动显示排行榜
+    loadRank();
     </script>
     <div id="weixin-tip">
         <p>请点击右上角【...】<br>选择在浏览器里打开</p>
