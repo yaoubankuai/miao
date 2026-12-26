@@ -63,12 +63,17 @@
             box-shadow:0 5px 15px rgba(0,0,0,0.2);
         }
         div.developer{
+            position: fixed;
             background-color:var(--usual-color);
+            bottom:20px;
+            left:0;
+            right:0;
             border-radius:10px;
             max-width: 300px;
             display:flex;
             margin:0 auto;
-            margin-top:var(--may-size);
+            align-items: center;
+            
         }
         div.developer a{
             text-decoration:none;
@@ -172,6 +177,7 @@
             border-radius: 10px;
             width:200px;
             top:830px;
+            right:20px;
         }
         #feed-area{
             position: fixed;
@@ -181,7 +187,11 @@
             border-radius:10px;
             width:200px;
             top:700px;
+            right:20px;
 
+        }
+        #paihang{
+            text-align: center;
         }
     </style>
 </head>
@@ -227,7 +237,7 @@
         <p id="my-count">你已投喂：0 次</p>
     </div>
     <div id="rank-list">
-        <h3>猫娘排行榜</h3>
+        <h3 id="paihang">猫娘排行榜</h3>
         <ul id="rank-ul"></ul>
     </div>
     <script>
@@ -282,7 +292,8 @@
         const STORE_KEY = 'miao_feed_data';
         const DEFAULT_DATA = {
             "所有猫娘的老公":150,
-            "小小冉":1000
+            "小小冉":1000,
+            "逾":100
         };
         function loadData() {
             try {
