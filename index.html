@@ -288,8 +288,7 @@
         }
         button.nav{
             border-radius:5px;
-            border:none;
-            background-color:pink;
+            background-color:#f0f0f0;
             padding:10px 20px;
             margin-top:20px;
             transition: all 0.3s ease;
@@ -306,6 +305,9 @@
         }
         .page.active{
             display:block;
+        }
+        #whoami{
+            margin-left:20px;
         }
     </style>
 </head>
@@ -355,6 +357,7 @@
     <div id="rank-page" class="page">
         <div id="feed-area">
             <input type="text" id="username" placeholder="输入你的名字">
+            <button id="setIdentityBtn" class="nav">确认身份</button>
             <p id="my-count">你已投喂：0 次</p>
         </div>
         <div id="rank-list">
@@ -380,8 +383,9 @@
                     <button id="getBtn" class="nav">前往获取</button>
                 </div>         
                 <div class="game">
-                    <h3>id获取</h3>
-                    <button id="idBtn" class="nav">获取id</button>
+                    <h3>id设置</h3>
+                    <p id="whoseid">账号id</p>
+                    <button id="idBtn" class="nav">复制我的id</button>
                 </div>  
             </div>
         </div>
@@ -438,7 +442,7 @@
 
         const STORE_KEY = 'miao_feed_data';
         const DEFAULT_DATA = {
-            "所有猫娘的老公":150,
+            "所有猫娘的老公":1150,
             "小小冉":1000,
             "逾":100
         };
@@ -500,6 +504,7 @@
                 }
             }
             loadRank();
+            updateWhoami();
         });
         function addFeed(name, count = 1) {
             const data = loadData();
@@ -554,6 +559,17 @@
                 document.getElementById(targetId).classList.add('active');
                 btn.classList.add('active');
             });
+        });
+        function updateWhoami(){
+            const name=localStorage.getItem('miao_last_name');
+            document.getElementById('whoami').textContent = 
+                name ?('当前身份:'+name):'你还没有身份';
+        }
+        document.getElementById('setIdentityBtn').addEventListener('click',function(){
+            const name=document.getElementById('username').value.trim();
+            if(!name){alert('先输入名字再确认喵~');return;}
+            localStorage.setItem('miao_last_name',name);
+            updateWhoami();
         });
     </script>
 
