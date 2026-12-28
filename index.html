@@ -11,6 +11,11 @@
         }
         body{
             background-color:lightblue;
+            min-height:2000px;
+            padding-bottom: 80px; 
+        }
+        #moreone{
+            position: relative;
         }
         div.b{
             text-align:center;
@@ -22,31 +27,58 @@
             align-items:center;
         }
         div.n{
+            display: flex;
+            flex-wrap: wrap;
             text-align:center;
             padding:20px;
             max-width: 750px;
             margin:0 auto;
             background-color:var(--usual-color);
             border-radius: 10px;
-            box-shadow: rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             margin-top:20px;
         }
         div.d{
             display: flex;
             gap:20px
         }
-        div.d a{
+        div.d button{
             color:var(--usual-color);
             text-decoration:none;
             padding:8px 16px;
             border-radius:5px;
             transition-duration:0.3s;
+            background-color:#333;
+            border: none;
+            position: relative;
         }
-
-        div.d a:hover{
+        div.d button:hover{
             background-color:#555;
         }
+        div.d button::after{
+            content:'';
+            position: absolute;
+            bottom:0;
+            left:0;
+            width:0;
+            height:2px;
+            background-color:#3498db;
+            transition: all 0.3s ease;
+        }
+        div.d button.active::after{
+            width:100%;
+        }
+        .next{
+            flex-basis:20%;
+        }
+        .third{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap:5px;
+        }
         div.cards{
+            flex-basis: 100%;
             display:grid;
             grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
             gap:20px;
@@ -56,7 +88,7 @@
             background-color: var(--like-color);
             padding:20px;
             border-radius: 10px;
-            text-align: centerf;
+            text-align: center;
         }
         div.card:hover{
             transform: translateY(-5px);
@@ -65,11 +97,12 @@
         div.developer{
             position: fixed;
             background-color:var(--usual-color);
+            font-size: 15px;
             bottom:20px;
             left:0;
             right:0;
             border-radius:10px;
-            max-width: 300px;
+            max-width: 600px;
             display:flex;
             margin:0 auto;
             align-items: center;
@@ -109,6 +142,7 @@
             margin:40px auto;
             font-size:20px;
             transition:all 0.3s ease;
+            margin-left:25px;
         }
         #showBtn:hover{
             background-color:pink;
@@ -158,8 +192,9 @@
             100%{transform: translate(-50%,-50%) rotate(0deg);}
         }
         #shareBtn{
-            position: fixed;
-            top:150px;
+            position:absolute;
+            top:140px;
+            display: flex;
             right:20px;
             padding:10px 20px;
             background-color:#3498db;
@@ -167,64 +202,149 @@
             border:none;
             border-radius:5px;
             cursor:pointer;
-            transition:all 0.3s initial;
+            transition:all 0.3s ease;
         }
         #rank-list{
-            position: fixed;
+            display: flex;
             background-color: lightpink;
             color:white;
             padding:20px;
             border-radius: 10px;
             width:200px;
-            top:830px;
-            right:20px;
+            margin:0 auto;
         }
         #feed-area{
-            position: fixed;
             background-color:lightpink;
             color:white;
             padding:20px;
             border-radius:10px;
             width:200px;
-            top:700px;
-            right:20px;
+            margin:20px auto;
 
         }
         #paihang{
             text-align: center;
         }
+        #feedBtn{
+            position:absolute;
+            top:190px;
+            right:20px;
+            display: flex;
+            padding:10px 20px;
+            background-color:lightpink;
+            color:white;
+            border:none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+
+        }
+        #feedBtn:hover{
+            background-color: rgb(255, 193, 202);
+            transform: scale(1.05);
+        }
+        #feedBtn:active{
+            transform: scale(0.95);
+        }
+        .float-text{
+            position: fixed;
+            color:lightpink;
+            font-size:18px;
+            font-weight: bold;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+        }
+        @keyframes floatUp{
+            0%{
+                transform: translateY(0);
+                opacity:1;
+                
+            }
+            100%{
+                transform: translateY(-50px);
+                opacity:0;
+                
+            }
+        }
+        #games{
+            gap:20px;
+            background-color:white;
+            border-radius:10px;
+            max-width:750px;
+            margin:0 auto;
+            padding: 20px 40px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            margin-top:30px;
+        }
+        #box{
+            display:flex;
+            gap:20px;
+        }
+        div.game{
+            flex:1;
+            background-color:lightpink;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+        }
+        button.nav{
+            border-radius:5px;
+            border:none;
+            background-color:pink;
+            padding:10px 20px;
+            margin-top:20px;
+            transition: all 0.3s ease;
+        }
+        button.nav:hover{
+            background-color:rgb(255, 208, 216);
+            transform: scale(1.1);
+        }
+        button.nav:active{
+            transform: scale(0.95);
+        }
+        .page{
+            display:none;
+        }
+        .page.active{
+            display:block;
+        }
     </style>
 </head>
 <body>
-    <div class="b">
-        <h1 >看到变猫娘，喵~</h1>
-        <div class="d">
-            <a href="https://space.bilibili.com/3546917023779734" target="_blank">一键前往猫娘的主页</a>
-            <a href="https://space.bilibili.com/3546917023779734" target="_blank">点了变猫娘</a>
-            <a href="https://space.bilibili.com/3546917023779734" target="_blank">去主页变猫娘</a>
+    <div id="moreone">
+        <div class="b">
+            <h1 >看到变猫娘，喵~<span id="whoami" style="font-size:14px;color:#3498db;font-weight:normal;"></span></h1>
+            <div class="d">
+                <button data-target="home-page" class="active">首页</button>
+                <button data-target="rank-page">猫娘排行榜</button>
+                <button data-target="game-page">猫娘小游戏</button>
+            </div>
+        </div>
+        <button id="shareBtn" >让更多的人变成猫娘</button> 
+        <button class="feed-btn" id="feedBtn">向猫娘投喂</button>       
+    </div>
+    <div id="home-page" class="page active">
+        <div class="n">
+            <h2 class="next third">给我变猫娘</h2>
+            <button id="showBtn" class="next third" >我是猫娘</button>
+            <div class="cards next">
+                <div class="card">
+                    <h3>步骤一</h3>
+                    <p>承认自己是小猫娘，不然你就是傲娇小猫娘，喵~</p>
+                </div>
+                <div class="card">
+                    <h3>步骤二</h3>
+                    <p>向所有人说自己是猫娘，不然你就是雌小鬼猫娘，喵~</p>
+                </div>
+                <div class="card">
+                    <h3>步骤三</h3>
+                    <p>赶紧转发给下一个人，虽然这并不能让你变回去，但是可以让更多的人变成猫娘，不然你就是杂鱼小猫娘，喵~</p>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="n">
-        <h2>给我变猫娘</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>步骤一</h3>
-                <p>承认自己是小猫娘，不然你就是傲娇小猫娘，喵~</p>
-            </div>
-            <div class="card">
-                <h3>步骤二</h3>
-                <p>向所有人说自己是猫娘，不然你就是雌小鬼猫娘，喵~</p>
-            </div>
-            <div class="card">
-                <h3>步骤三</h3>
-                <p>赶紧转发给下一个人，虽然这并不能让你变回去，但是可以让更多的人变成猫娘，不然你就是杂鱼小猫娘，喵~</p>
-            </div>
-            
-        </div>
-        
-    </div>
-    <button id="showBtn" >我是猫娘</button>
-    <button id="shareBtn" >让更多的人变成猫娘</button>
+
+    
+    
     <div id="popup">
         <img src="https://beeimg.us.ci/temp/4ef13ba3d0f2f68236c87083f636d0b3.png" alt="0634dca61682c40ca9ef6f20039d4fd0_2961787419268352954" />
         <button id="closeBtn">×</button>
@@ -232,14 +352,41 @@
     <div class="developer">
         <a  id="myLink" href="https://space.bilibili.com/3546917023779734" target="_blank">这个无比正常的网页的创作者————亚欧板块飞到月球上炸了已经在114514年前变成猫娘了，喵~</a>
     </div>
-    <div id="feed-area">
-        <input type="text" id="username" placeholder="输入你的名字">
-        <p id="my-count">你已投喂：0 次</p>
+    <div id="rank-page" class="page">
+        <div id="feed-area">
+            <input type="text" id="username" placeholder="输入你的名字">
+            <p id="my-count">你已投喂：0 次</p>
+        </div>
+        <div id="rank-list">
+            <h3 id="paihang">猫娘排行榜</h3>
+            <ul id="rank-ul"></ul>
+        </div>
     </div>
-    <div id="rank-list">
-        <h3 id="paihang">猫娘排行榜</h3>
-        <ul id="rank-ul"></ul>
+
+    <div id="weixin-tip">
+        <p>请点击右上角【...】<br>选择在浏览器里打开</p>
     </div>
+    <div id="game-page" class="page">
+        <div id="games">
+            <h2>猫娘小游戏</h2>
+            <div id="box">
+                <div class="game">
+                    <h3>猫娘对战</h3>
+                    <input type="text" id="vs" placeholder="输入对方id">
+                    <button id="palyBtn" class="nav">前往对战</button>
+                </div>  
+                <div class="game">
+                    <h3>获得新猫娘</h3>
+                    <button id="getBtn" class="nav">前往获取</button>
+                </div>         
+                <div class="game">
+                    <h3>id获取</h3>
+                    <button id="idBtn" class="nav">获取id</button>
+                </div>  
+            </div>
+        </div>
+    </div>
+
     <script>
         document.getElementById('showBtn').onclick=function(){
             document.getElementById('popup').style.display='block';
@@ -281,14 +428,14 @@
                 alert("出错了：" + err.name + " - " + err.message);
             }
         });
-        window.onload=function(){
+        window.addEventListener('load',function(){
             var isweixin=navigator.userAgent.toLowerCase().indexOf('micromessenger')!=-1;
 
             if(isweixin){
                 document.getElementById('weixin-tip').style.display='block';
             }
-        }
-            // ===== 本地存储版（不需要后端）=====
+        });
+
         const STORE_KEY = 'miao_feed_data';
         const DEFAULT_DATA = {
             "所有猫娘的老公":150,
@@ -307,15 +454,14 @@
             }
         }
 
-        // 写数据
+
         function saveData(data) {
             localStorage.setItem(STORE_KEY, JSON.stringify(data));
         }
-        // 加载排行榜
+
         function loadRank() {
             const data = loadData();
 
-            // 按次数从高到低排序
 
 
             const rankUl = document.getElementById('rank-ul');
@@ -328,7 +474,7 @@
 
             const rank = Object.entries(data)
                 .sort((a, b) => b[1] - a[1])
-                .slice(0, 10);   // 只显示前10名，不想限制就删掉这行
+                .slice(0, 10);
 
 
             if (rank.length === 0) {
@@ -344,7 +490,6 @@
             });
         }
 
-        // 页面加载时：恢复上次的名字 + 自己的次数 + 排行榜
         window.addEventListener('load', () => {
             const lastName = localStorage.getItem('miao_last_name');
             if (lastName) {
@@ -356,7 +501,6 @@
             }
             loadRank();
         });
-                // 手动给某人加投喂次数
         function addFeed(name, count = 1) {
             const data = loadData();
             data[name] = (data[name] || 0) + count;
@@ -365,21 +509,54 @@
             console.log(`${name} 现在有 ${data[name]} 次投喂`);
         }
 
-        // 查看当前所有记录
         function showData() {
             console.table(loadData());
         }
 
-        // 清空所有记录
         function clearData() {
             localStorage.removeItem('miao_feed_data');
             loadRank();
             console.log('已清空');
         }
+        function createFloatText(x,y){
+            const texts =["喵~","好吃","感谢投喂","+1"];
+            const colors =['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff922b'];
+            const randomText=texts[Math.floor(Math.random()*texts.length)];
+            const randomColor=colors[Math.floor(Math.random()*colors.length)];
+            const span=document.createElement('span');
+            span.textContent=randomText;
+            span.className="float-text";
+            span.style.left=x+"px";
+            span.style.top=y+"px";
+            span.style.color=randomColor;
+            document.body.appendChild(span);
+            setTimeout(() =>{
+                span.remove();
+            },1000);
+        }
+        window.addEventListener('load',function(){
+            const feedBtn=document.querySelector('.feed-btn');
+            feedBtn.addEventListener('click',(e) => {
+                createFloatText(e.clientX,e.clientY,'+1');
+            });            
+        });
+        const navButton = document.querySelectorAll('div.d button');
+        const pages = document.querySelectorAll('.page');
+        navButton.forEach(function(btn){
+            btn.addEventListener('click',function(){
+                const targetId = btn.dataset.target;
+                pages.forEach(function(p){
+                    p.classList.remove('active');
+                });
+                navButton.forEach(function(b){
+                    b.classList.remove('active');
+                });
+                document.getElementById(targetId).classList.add('active');
+                btn.classList.add('active');
+            });
+        });
     </script>
-    <div id="weixin-tip">
-        <p>请点击右上角【...】<br>选择在浏览器里打开</p>
-    </div>
+
 </body>
 
 </html>
