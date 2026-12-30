@@ -161,7 +161,7 @@
             width:300px;
             height:300px;
             border-radius:10px;
-            box-shadow:rgba(0,0,0,0.3);
+            box-shadow:0 4px 10px rgba(0,0,0,0.3);
         }
         #closeBtn{
             position:absolute;
@@ -309,11 +309,27 @@
         #whoami{
             margin-left:20px;
         }
+        div.cathome{
+            display: block;
+            text-align:center;
+            padding:24px;
+            max-width: 850px;
+            margin:20px auto;
+            background-color:var(--usual-color);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        div.cat{
+            flex-basis: 48%;
+        }
+        #topNav.hidden{
+            display:none;
+        }
     </style>
 </head>
 <body>
     <div id="moreone">
-        <div class="b">
+        <div class="b" id="topNav">
             <h1 >看到变猫娘，喵~<span id="whoami" style="font-size:14px;color:#3498db;font-weight:normal;"></span></h1>
             <div class="d">
                 <button data-target="home-page" class="active">首页</button>
@@ -321,32 +337,30 @@
                 <button data-target="game-page">猫娘小游戏</button>
             </div>
         </div>
-        <button id="shareBtn" >让更多的人变成猫娘</button> 
-        <button class="feed-btn" id="feedBtn">向猫娘投喂</button>       
-    </div>
-    <div id="home-page" class="page active">
-        <div class="n">
-            <h2 class="next third">给我变猫娘</h2>
-            <button id="showBtn" class="next third" >我是猫娘</button>
-            <div class="cards next">
-                <div class="card">
-                    <h3>步骤一</h3>
-                    <p>承认自己是小猫娘，不然你就是傲娇小猫娘，喵~</p>
+        <div id="home-page" class="page active">
+            <button id="shareBtn" >让更多的人变成猫娘</button> 
+            <button class="feed-btn" id="feedBtn">向猫娘投喂</button>
+            <div class="n">
+                <h2 class="next third">给我变猫娘</h2>
+                <button id="showBtn" class="next third" >我是猫娘</button>
+                <div class="cards next">
+                    <div class="card">
+                        <h3>步骤一</h3>
+                        <p>承认自己是小猫娘，不然你就是傲娇小猫娘，喵~</p>
+                    </div>
+                    <div class="card">
+                        <h3>步骤二</h3>
+                        <p>向所有人说自己是猫娘，不然你就是雌小鬼猫娘，喵~</p>
+                    </div>
+                    <div class="card">
+                        <h3>步骤三</h3>
+                        <p>赶紧转发给下一个人，虽然这并不能让你变回去，但是可以让更多的人变成猫娘，不然你就是杂鱼小猫娘，喵~</p>
+                    </div>
                 </div>
-                <div class="card">
-                    <h3>步骤二</h3>
-                    <p>向所有人说自己是猫娘，不然你就是雌小鬼猫娘，喵~</p>
-                </div>
-                <div class="card">
-                    <h3>步骤三</h3>
-                    <p>赶紧转发给下一个人，虽然这并不能让你变回去，但是可以让更多的人变成猫娘，不然你就是杂鱼小猫娘，喵~</p>
-                </div>
-            </div>
+            </div>                               
         </div>
     </div>
 
-    
-    
     <div id="popup">
         <img src="https://beeimg.us.ci/temp/4ef13ba3d0f2f68236c87083f636d0b3.png" alt="0634dca61682c40ca9ef6f20039d4fd0_2961787419268352954" />
         <button id="closeBtn">×</button>
@@ -376,21 +390,32 @@
                 <div class="game">
                     <h3>猫娘对战</h3>
                     <input type="text" id="vs" placeholder="输入对方id">
-                    <button id="palyBtn" class="nav">前往对战</button>
+                    <button id="playBtn" class="nav">前往对战</button>
                 </div>  
                 <div class="game">
-                    <h3>获得新猫娘</h3>
+                    <h3>猫娘</h3>
                     <button id="getBtn" class="nav">前往获取</button>
+                    <button id="storeBtn" class="nav">看看我的猫窝</button>
                 </div>         
                 <div class="game">
                     <h3>id设置</h3>
                     <p id="whoseid">账号id</p>
-                    <button id="idBtn" class="nav">复制我的id</button>
+                    <button id="idBtn" class="nav" data-target="cathad-page">复制我的id</button>
                 </div>  
             </div>
+            
         </div>
     </div>
+    <div id="cathad-page" class="page">
+        <button id="backBtn" class="nav">返回游戏页</button>
+        <div class="cathome">
+            
+            <div id="next" class="cards" style="display:none;"></div>
+        </div>
+        
+    </div>
 
+    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
     <script>
         document.getElementById('showBtn').onclick=function(){
             document.getElementById('popup').style.display='block';
@@ -505,6 +530,8 @@
             }
             loadRank();
             updateWhoami();
+            showAccountId();
+            connectToServer();
         });
         function addFeed(name, count = 1) {
             const data = loadData();
@@ -542,10 +569,10 @@
         window.addEventListener('load',function(){
             const feedBtn=document.querySelector('.feed-btn');
             feedBtn.addEventListener('click',(e) => {
-                createFloatText(e.clientX,e.clientY,'+1');
+                createFloatText(e.clientX,e.clientY);
             });            
         });
-        const navButton = document.querySelectorAll('div.d button');
+        const navButton = document.querySelectorAll('div.d button','#storeBtn');
         const pages = document.querySelectorAll('.page');
         navButton.forEach(function(btn){
             btn.addEventListener('click',function(){
@@ -560,17 +587,221 @@
                 btn.classList.add('active');
             });
         });
+        document.getElementById('backBtn').addEventListener('click', function () {
+            pages.forEach(function (p) {
+                p.classList.remove('active');
+            });
+            navButton.forEach(function (b) {
+                b.classList.remove('active');
+            });
+
+            document.getElementById('game-page').classList.add('active');
+            document.querySelector('button[data-target="game-page"]').classList.add('active');
+            document.getElementById('topNav').classList.remove('hidden');
+        });
         function updateWhoami(){
             const name=localStorage.getItem('miao_last_name');
             document.getElementById('whoami').textContent = 
                 name ?('当前身份:'+name):'你还没有身份';
         }
+        function genId(){
+            let s='';
+            const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            for(let i=0;i<6;i++){
+                s += chars[Math.floor(Math.random()*chars.length)];
+            }
+            return 'MIAO-'+s;
+        }
+        function getAccountId(){
+            let id=localStorage.getItem('miao_account_id');
+            const ok = id && /^MIAO-[A-Z0-9]{6}$/.test(id);
+            if(!ok){
+                id=genId();
+                localStorage.setItem('miao_account_id',id);
+            }
+            return id;
+        }
+        function showAccountId(){
+            const id=getAccountId();
+            document.getElementById('whoseid').textContent='账号id：'+id;
+        }
+        function catKey(){ return 'miao_cats_'+getAccountId(); }
+        function loadCats(){ try{ return JSON.parse(localStorage.getItem(catKey()))||[]; }catch(e){ return []; } }
+        function saveCats(list){ localStorage.setItem(catKey(),JSON.stringify(list)); }
+        function ownsSpecies(no){ return loadCats().some(c=>c.speciesNo===no); }
+
+        function drawCat(){
+            const owned=loadCats();
+            if(owned.length>=CAT_SPECIES.length){ alert('当前字典里的猫娘你已集齐！'); return null; }
+            const pool=CAT_SPECIES.filter(s=>!owned.some(c=>c.speciesNo===s.no));
+            const sp=pool[Math.floor(Math.random()*pool.length)];
+            const cat=makeCat(sp);
+            owned.push(cat); saveCats(owned);
+            return cat;
+        }
+        const CAT_PERSONALITIES=[
+            {name:"高傲",mod:{pAtk:.15,mAtk:.15,pDef:-.10,mDef:-.10}},
+            {name:"自信",mod:{pAtk:.08,recover:.08}},
+            {name:"兴奋",mod:{pAtk:.10,pDef:-.05}},
+            {name:"冷静",mod:{pDef:.12,mDef:.12,pAtk:-.05}},
+            {name:"暴躁",mod:{pAtk:.12,awe:.10}},
+            {name:"胆小",mod:{pDef:.10,awe:-.15}},
+            {name:"慵懒",mod:{recover:.15,pAtk:-.08}},
+            {name:"粘人",mod:{recover:.10,spirit:.10}}
+        ];
+        function clampDef(v){ return Math.max(0,Math.min(0.95,v)); }
+        const CAT_SPECIES=[
+        {no:1,name:"星野 星奈",look:"银白长直发，星型发夹，浅灰水手服",trait:"安静敏锐，夜间视力极强，爱蹲高处观察",detail:"受惊耳朵贴平，尾巴瞬间炸毛",
+        range:{hp:[120,145],pAtk:[36,50],mAtk:[32,48],pDef:[.10,.20],mDef:[.18,.30],spirit:[75,95],recover:[1.0,1.3],awe:[22,38]}},
+        {no:2,name:"橘 柚希",look:"暖橘短卷发，虎斑猫耳，米黄和风短上衣",trait:"活泼贪吃，大大咧咧，偏爱柚子点心",detail:"开心尾巴左右甩，生气用尾巴拍地",
+        range:{hp:[135,160],pAtk:[40,55],mAtk:[24,36],pDef:[.12,.24],mDef:[.10,.18],spirit:[60,80],recover:[1.2,1.6],awe:[18,30]}},
+        {no:3,name:"黑濑 宵璃",look:"墨黑长发，耳内淡紫，暗紫和服腰挂小铃铛",trait:"神秘清冷，黄昏后活动，擅长无声潜行",detail:"走路几乎无声，铃铛只在情绪剧变时响",
+        range:{hp:[110,130],pAtk:[45,60],mAtk:[40,55],pDef:[.08,.16],mDef:[.20,.32],spirit:[80,100],recover:[0.9,1.2],awe:[35,55]}},
+        {no:4,name:"白川 千穗",look:"奶白短发，耳尖浅金绒毛，针织毛衣绣小鱼围裙",trait:"温柔黏人，擅长照顾人，喜欢被梳毛抚摸",detail:"摸下巴会眯眼，尾巴卷住手臂",
+        range:{hp:[140,165],pAtk:[28,40],mAtk:[30,44],pDef:[.15,.28],mDef:[.15,.28],spirit:[70,90],recover:[1.5,2.2],awe:[12,22]}},
+        {no:5,name:"岚山 咲",look:"深棕高马尾，结实有力的尾巴，轻便运动装",trait:"精力充沛，运动神经超群，好胜不肯认输",detail:"兴奋耳朵前竖，尾巴快速摆动，弹跳惊人",
+        range:{hp:[125,150],pAtk:[48,65],mAtk:[20,32],pDef:[.10,.20],mDef:[.08,.16],spirit:[55,75],recover:[1.0,1.3],awe:[30,48]}},
+        {no:6,name:"灰原 麻弥",look:"浅灰渐变长发，灰调猫耳，宽松古着连衣裙",trait:"慵懒随性，白天嗜睡夜晚活力，傲娇",detail:"犯困耳朵耷拉，尾巴缓慢摇晃",
+        range:{hp:[130,150],pAtk:[38,52],mAtk:[34,50],pDef:[.12,.22],mDef:[.16,.28],spirit:[65,88],recover:[1.1,1.5],awe:[20,34]}}
+        ];
+
+        function randInt(a,b){ return Math.floor(a+Math.random()*(b-a+1)); }
+
+        function randF(a,b){ return Math.round((a+Math.random()*(b-a))*100)/100; }
+
+        function genUid(){ return 'C-'+Math.random().toString(16).slice(2,8).toUpperCase(); }
+
+        function makeCat(spec){
+            const p=CAT_PERSONALITIES[Math.floor(Math.random()*CAT_PERSONALITIES.length)];
+            const r=spec.range;
+
+            const base={
+                hp:randInt(r.hp[0],r.hp[1]), pAtk:randInt(r.pAtk[0],r.pAtk[1]),
+                mAtk:randInt(r.mAtk[0],r.mAtk[1]), pDef:randF(r.pDef[0],r.pDef[1]),
+                mDef:randF(r.mDef[0],r.mDef[1]), spirit:randInt(r.spirit[0],r.spirit[1]),
+                recover:randF(r.recover[0],r.recover[1]), awe:randInt(r.awe[0],r.awe[1])
+            };
+            function fin(k){ return base[k]*(1+(p.mod[k]||0)); }
+            const cat={
+                speciesNo:spec.no, uid:genUid(), name:spec.name,
+                look:spec.look, trait:spec.trait, detail:spec.detail,
+                personality:p.name,
+                mood:0,
+                hp:Math.round(fin('hp')),
+                pAtk:Math.round(fin('pAtk')), mAtk:Math.round(fin('mAtk')),
+                pDef:clampDef(Math.round(fin('pDef')*100)/100),
+                mDef:clampDef(Math.round(fin('mDef')*100)/100),
+                spirit:Math.round(fin('spirit')),
+                recover:Math.round(fin('recover')*100)/100,
+                awe:Math.round(fin('awe')),
+                reshape:0, equip:[]
+            };
+            return cat;
+        }
+        function connectToServer(){
+            const myId=getAccountId();
+            peer = new Peer(myId);
+            peer.on('open',function(id){
+                console.log('上线成功我的id是：'+id);
+            });
+            peer.on('error',function(err){
+                console.log('出错了:'+err.type);
+            });
+            peer.on('connection',function(conn){
+                console.log('有人连我来了，对方id'+conn.peer);
+                conn.on('open',function(){
+                    console.log('和'+conn.peer+'的连接已建立');
+                });
+                conn.on('data',function(data){
+                    console.log('收到对方消息'+data);
+                });
+                conn.on('close',function(){
+                    console.log('对方断开了');
+                });
+            });            
+        }
+        document.getElementById('idBtn').addEventListener('click',function(){
+            const id=getAccountId();
+            const ta=document.createElement('textarea');
+            ta.value = id;
+            document.body.appendChild(ta);
+            ta.select();
+            try{
+                document.execCommand('copy');
+                alert('已复制你的id：'+id);
+            }catch(e){
+                alert('复制失败，请手动记下：'+id);
+            }
+            document.body.removeChild(ta);
+
+        });
+        document.getElementById('playBtn').addEventListener('click',function(){
+            const targetId = document.getElementById('vs').value.trim();
+            if(!targetId){alert('请先输入对方id'); return;}
+            const conn=peer.connect(targetId);
+            conn.on('open',function(){
+                console.log('我连上了：'+targetId);;
+                alert('连上了，可以开始对战');
+                conn.send('hello,我是:'+getAccountId());
+            });
+            conn.on('data',function(data){
+                console.log('收到对方消息:'+data);
+            });
+            conn.on('close',function(){
+                console.log('连接断开了');
+            });
+            conn.on('error',function(err){
+                console.log('连接出错了:'+err);
+            });
+
+        });
         document.getElementById('setIdentityBtn').addEventListener('click',function(){
             const name=document.getElementById('username').value.trim();
             if(!name){alert('先输入名字再确认喵~');return;}
             localStorage.setItem('miao_last_name',name);
             updateWhoami();
         });
+        document.getElementById('getBtn').addEventListener('click',function(){
+            const cat=drawCat();
+            if(!cat) return;
+            alert('获得新猫娘：'+cat.name+'（'+cat.personality+'）\n'+
+                '生命'+cat.hp+' 物攻'+cat.pAtk+' 魔攻'+cat.mAtk+
+                ' 精神'+cat.spirit);
+            renderNext();
+        });
+
+        document.getElementById('storeBtn').addEventListener('click',function(){
+            pages.forEach(function(p){ p.classList.remove('active'); });
+            document.getElementById('cathad-page').classList.add('active');
+            document.getElementById('topNav').classList.add('hidden');
+            const next=document.getElementById('next');
+            renderNext();
+            next.style.display='grid';
+        });
+        function renderNext(){
+            const next=document.getElementById('next');
+            const list=loadCats();
+            if(list.length===0){
+                next.style.display='block';
+                next.innerHTML='<p style="text-align:center;color:#888;">猫窝还是空的，点「前往获取」领养第一只猫娘吧喵~</p>';
+                return;
+            }
+
+            next.innerHTML='';
+            list.forEach(function(c){
+                const d=document.createElement('div');
+                d.className='card';
+                d.innerHTML=
+                    '<h3>'+c.name+'</h3>'+
+                    '<p style="color:#3498db;font-weight:bold;">'+c.personality+'</p>'+
+                    '<p>生命 '+c.hp+'</p>'+
+                    '<p>物攻 '+c.pAtk+' / 魔攻 '+c.mAtk+'</p>'+
+                    '<p>物防 '+c.pDef+' / 魔防 '+c.mDef+'</p>'+
+                    '<p>精神 '+c.spirit+' / 恢复 '+c.recover+' / 威慑 '+c.awe+'</p>'+
+                    '<p style="font-size:12px;color:#999;">'+c.trait+'</p>';
+                next.appendChild(d);
+            });
+        }
     </script>
 
 </body>
